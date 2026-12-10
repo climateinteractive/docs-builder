@@ -128,7 +128,7 @@ function portOf(other: Server): number {
 async function findFreePortRange(count: number): Promise<number> {
   for (let attempt = 0; attempt < 20; attempt++) {
     const servers: Server[] = []
-    let firstPort = 0
+    let firstPort: number
     try {
       const first = await listenOnPort(0)
       servers.push(first)
