@@ -33,6 +33,15 @@ For example, to build only `packages/docs-builder`, run `pnpm -F docs-builder bu
 - Prefer running single tests, and not the whole test suite, for performance.
 - Be sure to type-check and lint when you’re done making a series of code changes.
 
+## Dependencies and Lockfile
+
+- To refresh `pnpm-lock.yaml` (for example, to resolve Dependabot alerts in transitive dependencies), always use the shared `refresh-lockfile.ts` script from the [SDEverywhere](https://github.com/climateinteractive/SDEverywhere) repo (assumed to be checked out alongside this repo), run from the root of this repo:
+  - `../SDEverywhere/scripts/refresh-lockfile.ts` (refresh the packages that have open Dependabot alerts)
+  - `../SDEverywhere/scripts/refresh-lockfile.ts pkg [pkg...]` (refresh only the named packages)
+  - Add `--dry-run` to report what would change without writing the lockfile.
+- Do not use `pnpm update <pkg>` to refresh transitive dependencies (it only updates direct dependencies), and never delete and regenerate the whole lockfile.
+- When resolving lockfile conflicts during a merge, don't edit the conflict markers by hand; start from the incoming (`main`) lockfile and rerun the steps above.
+
 ## Conventions
 
 ### General Conventions
