@@ -1,6 +1,7 @@
 {
   "name": "docs-builder-monorepo",
   "private": true,
+  "type": "module",
   "scripts": {
     "prepare": "husky install",
     "lint": "pnpm -r lint",
