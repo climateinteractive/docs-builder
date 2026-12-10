@@ -18,8 +18,16 @@
  * To consume a package (in a different repository), use an https
  * dependency like this in `package.json`:
  *   "@climateinteractive/docs-builder": "climateinteractive/gitpkg-registry#docs-builder-1234abc"
+ *
+ * NOTE: This repository's root `package.json` sets `"type": "module"`, so Node
+ * treats this `.js` file as an ES module.  gitpkg loads the config with a dynamic
+ * `import()` and swallows any load error (silently falling back to its defaults),
+ * so this file MUST use ESM syntax (`export default` / `import`) rather than
+ * CommonJS (`module.exports` / `require`), otherwise gitpkg will ignore it.
  */
-module.exports = () => ({
+import { execSync } from 'node:child_process'
+
+export default () => ({
   registry: 'git@github.com:climateinteractive/gitpkg-registry.git',
   getTagName: pkg => {
     // Exclude the org ("@climateinteractive") part of the package name
@@ -29,12 +37,7 @@ module.exports = () => ({
     // Use the git commit hash in place of the version; this makes it
     // possible to correlate a gitpkg package with its source commit
     // and is easier than bumping package versions
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const commitHash = require('child_process')
-      .execSync('git rev-parse --short HEAD')
-      .toString()
-      .trim()
-      .slice(0, 7)
+    const commitHash = execSync('git rev-parse --short HEAD').toString().trim().slice(0, 7)
 
     return `${pkgName}-${commitHash}`
   }
